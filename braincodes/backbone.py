@@ -162,10 +162,14 @@ class RoPE(nn.Module):
             and self._cached_cos.device == device
         ):
             return self._cached_cos[:T].to(dtype), self._cached_sin[:T].to(dtype)
-        t = torch.arange(T, device=device, dtype=torch.float32)
-        freqs = torch.einsum("i,j->ij", t, self.inv_freq.to(device))
-        emb = torch.cat((freqs, freqs), dim=-1)
-        cos, sin = emb.cos(), emb.sin()
+        # Built outside inference mode: a table first cached under
+        # torch.inference_mode() (e.g. a validation pass) could not be saved for
+        # backward by a later training step.
+        with torch.inference_mode(False):
+            t = torch.arange(T, device=device, dtype=torch.float32)
+            freqs = torch.einsum("i,j->ij", t, self.inv_freq.to(device))
+            emb = torch.cat((freqs, freqs), dim=-1)
+            cos, sin = emb.cos(), emb.sin()
         self._cached_T, self._cached_cos, self._cached_sin = T, cos, sin
         return cos.to(dtype), sin.to(dtype)
 
@@ -537,6 +541,10 @@ class BrainCodes(nn.Module):
         coords = coords.to(self.coords.device, dtype=self.coords.dtype)
         if coords.ndim != 2 or coords.shape[1] != 3:
             raise ValueError(f"coords must be (C, 3); got {tuple(coords.shape)}")
+        # A normal tensor even when set under torch.inference_mode(), so that a
+        # later training step can save it for backward.
+        with torch.inference_mode(False):
+            coords = coords.clone()
         self.C = coords.shape[0]
         self.coords = coords
 
