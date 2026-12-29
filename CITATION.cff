@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "BrainCodes: Toward Lightweight EEG Foundation Models"
+title: "BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes"
 abstract: >-
   A compact EEG foundation model over frozen BioCodec residual-vector-quantized
   tokens, with a factorized time/channel hourglass transformer and rotary
@@ -8,10 +8,10 @@ abstract: >-
 authors:
   - family-names: Avramidis
     given-names: Kleanthis
-  - family-names: Emmanouilidou
-    given-names: Dimitra
   - family-names: Tashev
     given-names: Ivan
+  - family-names: Emmanouilidou
+    given-names: Dimitra
 repository-code: "https://github.com/microsoft/BrainCodes"
 license: MIT
 version: 0.2.0
@@ -21,6 +21,19 @@ keywords:
   - foundation-model
   - representation-learning
   - neural-codec
+preferred-citation:
+  type: article
+  title: "BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes"
+  authors:
+    - family-names: Avramidis
+      given-names: Kleanthis
+    - family-names: Tashev
+      given-names: Ivan
+    - family-names: Emmanouilidou
+      given-names: Dimitra
+  journal: "arXiv preprint arXiv:2610.29320"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.29320"
 references:
   - type: article
     title: >-

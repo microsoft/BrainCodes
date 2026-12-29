@@ -11,7 +11,7 @@ tags:
   - neural-codec
 ---
 
-# BrainCodes: Toward Lightweight EEG Foundation Models
+# BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes
 
 **Last Updated:** 28-AUG-2026
 
