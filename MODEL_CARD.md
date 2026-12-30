@@ -29,7 +29,7 @@ tags:
 | Training dates | June 2026 to July 2026 |
 | Release date | Estimated for September 2026 |
 | Repository | https://github.com/microsoft/BrainCodes |
-| Paper | In preparation; this model card will be updated with the publication reference when available. |
+| Paper | [BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes](https://arxiv.org/abs/2610.29320) |
 | License | Free/open source — MIT License |
 | Model dependencies | [BioCodec](https://arxiv.org/abs/2510.09095), a frozen residual vector quantizer derived from an open-source version of EnCodec. BioCodec is not bundled with BrainCodes and must be installed separately as described in the README. Both components are MIT licensed; attribution notices are provided in NOTICE.md. |
 | List and link to any additional related assets | Public GitHub repository containing inference code, model card, and usage examples, under the MIT License. Training data is the publicly available HBN-EEG BIDS release (CC-BY-SA 4.0). Third-party notices in NOTICE.md. |
