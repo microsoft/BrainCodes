@@ -1,5 +1,8 @@
 # BrainCodes
 
+[![arXiv](https://img.shields.io/badge/arXiv-2610.29320-b31b1b.svg)](https://arxiv.org/abs/2610.29320)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A compact EEG foundation model that is composed of a [BioCodec](https://arxiv.org/abs/2510.09095) tokenizer and a series of factorized time/channel transformer layers with rotary channel positional encoding. BrainCodes is pretrained with a masked-code objective on [HBN-EEG](https://neuromechanist.github.io/data/hbn/) releases. This package ships the pretrained weights plus a usage API.
 
 The backbone is montage-agnostic: channel positions enter through a learned function of 3D electrode coordinates, so you can use any layout (preferably within 10-05) without retraining the encoding.
